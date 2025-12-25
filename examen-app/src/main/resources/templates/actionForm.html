@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire Action</title>
+</head>
+<body>
+<h1>Formulaire Action</h1>
+<form th:action="@{/actions/save}" th:object="${action}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <div>
+        <label>Titre:</label>
+        <input type="text" th:field="*{titre}">
+    </div>
+    <div>
+        <label>Description:</label>
+        <textarea th:field="*{description}"></textarea>
+    </div>
+    <div>
+        <label>Date Creation:</label>
+        <input type="date" th:field="*{dateCreation}">
+    </div>
+    <div>
+        <label>Montant Objectif:</label>
+        <input type="number" th:field="*{montantObjectif}">
+    </div>
+    <div>
+        <label>Etat:</label>
+        <select th:field="*{etat}">
+            <option value="PREPARATION">PREPARATION</option>
+            <option value="OUVERTE">OUVERTE</option>
+            <option value="SUSPENDUE">SUSPENDUE</option>
+            <option value="TERMINEE">TERMINEE</option>
+        </select>
+    </div>
+    <button type="submit">Enregistrer</button>
+</form>
+<a th:href="@{/actions}">Retour</a>
+</body>
+</html>

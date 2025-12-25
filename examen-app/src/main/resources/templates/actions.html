@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Actions</title>
+</head>
+<body>
+<h1>Liste des Actions</h1>
+<a th:href="@{/actions/new}">Nouvelle Action</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Date Creation</th>
+        <th>Montant Objectif</th>
+        <th>Etat</th>
+        <th>Operations</th>
+    </tr>
+    <tr th:each="action : ${actions}">
+        <td th:text="${action.id}"></td>
+        <td th:text="${action.titre}"></td>
+        <td th:text="${action.description}"></td>
+        <td th:text="${action.dateCreation}"></td>
+        <td th:text="${action.montantObjectif}"></td>
+        <td th:text="${action.etat}"></td>
+        <td>
+            <a th:href="@{/consulterDons(actionId=${action.id})}">Voir Dons</a>
+            <a th:href="@{/actions/edit(id=${action.id})}">Modifier</a>
+            <a th:href="@{/actions/delete(id=${action.id})}">Supprimer</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
